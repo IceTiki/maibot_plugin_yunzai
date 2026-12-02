@@ -1,0 +1,5 @@
+genshin==1.7.32
+cryptography>=42
+Pillow>=10
+PyYAML>=6
+croniter==6.0.0

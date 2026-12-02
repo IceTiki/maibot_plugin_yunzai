@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "id": "tiki.yunzai",
+  "name": "麦麦云崽",
+  "version": "0.1.0",
+  "description": "原神与星铁角色展柜、喵喵数值规则、米游社便笺与抽卡记录。",
+  "author": {
+    "name": "Tiki",
+    "url": "https://example.invalid/tiki"
+  },
+  "urls": {"repository":"https://example.invalid/tiki/maibot-yunzai"},
+  "license": "MIT",
+  "host_application": {
+    "min_version": "1.3.18",
+    "max_version": "1.3.18"
+  },
+  "sdk": {
+    "min_version": "2.19.0",
+    "max_version": "2.19.0"
+  },
+  "capabilities": [
+    "chat.open_session",
+    "send.text",
+    "send.image",
+    "api.call"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}

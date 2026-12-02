@@ -1,0 +1,73 @@
+[
+  {
+    "version": "2.5.20",
+    "logs": [
+      {
+        "title": "新增 <span class=\"cmd\">#养成计算</span>：计算角色/武器养成所需的材料、经验与摩拉",
+        "logs": [
+          "<span class=\"cmd\">#养成计算 刻晴</span>：按本地面板数据计算升至 90级 + 天赋10/10/10",
+          "优先从本地角色数据的等级、突破、天赋开始计算；本地无该角色或练度已超过目标时，按1级、天赋1/1/1计算，图中不显示UID",
+          "<span class=\"cmd\">#养成计算 刻晴 天赋 10 9 10</span>、<span class=\"cmd\">#养成计算 刻晴 等级89 天赋 10 9 10</span>：指定养成方向与目标",
+          "<span class=\"cmd\">#养成计算 雾切 80</span>：武器从1级升至80级（未突破），<span class=\"cmd\">80+</span> 表示已突破，<span class=\"cmd\">50-80</span> 可指定起始等级",
+          "已绑定本人CK时，额外调用米游社养成计算器，展示扣除背包（含可合成材料）后的还需材料；未绑定CK或接口异常时仅展示本地计算结果",
+          "暂仅支持原神，旅行者暂不支持"
+        ]
+      },
+      {
+        "title": "面板图（自定义立绘）支持配置多个图库源，支持绝对/相对路径与跨盘；支持平铺目录布局与 jpg/jpeg 格式  <span class=\"strong\">@AxiuCN</span>",
+        "logs": [
+          "未配置时行为与之前完全一致；<span class=\"cmd\">#上传/#删除面板图</span> 仍只作用于默认图库"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.5.19",
+    "logs": [
+      {
+        "title": "基础命令更改  <span class=\"strong\">@冰翼</span>",
+        "logs": [
+          "角色面板更换配的相关命令，关键词改为只能用【换】；原先的【改】、【变】将不再支持识别。",
+          "示例：",
+          "兹白面板<span class=\"strong\">换</span>雾切 √",
+          "兹白面板<span class=\"strong\">改</span>雾切 ❌️",
+          "兹白面板<span class=\"strong\">变</span>雾切 ❌️",
+          "缘由是原神7.1版本更新后，薇斯纳专武【蝶变】里包含了【变】字，若输入 兹白面板<span class=\"strong\">改</span>蝶变，后台会报错。"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.5.18",
+    "logs": [
+      {
+        "title": "新增历史卡池查询与角色/武器卡池穿透查询  <span class=\"strong\">@yanpd01</span>",
+        "logs": [
+          "支持按照版本号及上下半查询原神、星铁历史卡池信息",
+          "示例：#6.0卡池   #6.7上半卡池   *3.0卡池    *4.1下半卡池",
+          "支持根据角色名或武器名反向查询其历史卡池",
+          "示例：#雾切卡池   *白厄卡池"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.5.17",
+    "logs": [
+      {
+        "title": "新增伤害计算用的自定义参数 params <span class=\"strong\">@冰翼</span>",
+        "logs": [
+          "该参数为对象类型，诸如星超导层数、星辉风旋计数等，均通过此参数传入",
+          "示例1：<span class=\"cmd\">basic(calc(attr.atk) * talent.a[&#x27;重击冷凝射线星超导伤害&#x27;] / 100, &#x27;&#x27;, &#x27;stellarConduct&#x27;, &#x27;&#x27;, { stellarConductCount : 12 })</span>",
+          "若在相关角色的calc.js未传入此参数，则默认为最大 12 层。<span class=\"strong\">注意 basic 模式下时，{ stellarConductCount : 12 } 前方的&#x27;&#x27;不能省略</span>",
+          "示例2：<span class=\"cmd\">reaction(&#x27;lunarCharged&#x27;, { stellarVortexCount : 6 })</span>",
+          "若在相关角色的calc.js未传入此参数，则默认为最大 6 层。。<span class=\"strong\">注意 reaction 模式下时，{ stellarVortexCount : 6 } 前方没有&#x27;&#x27;</span>"
+        ]
+      },
+      {
+        "title": "优化月曜反应、星反应在计算基础倍率时的代码逻辑",
+        "logs": []
+      }
+    ]
+  }
+]

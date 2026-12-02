@@ -1,0 +1,34 @@
+.git
+engine/runtime
+engine/node_modules
+**/__pycache__
+.pytest_cache
+*.sqlite3*
+config.toml
+
+verification/
+engine/genshin-visuals/
+engine/visuals/
+.agentbox/
+dist/
+
+# Keep local credentials and databases out of the build context
+**/accounts.key
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3*
+**/*.db
+**/*.db-*
+**/config.toml
+
+# Private deployment history and previous release bundles
+docs/progress.md
+**/maibot-yunzai-dev*.tar.gz

@@ -1,0 +1,98 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" type="text/css" href="{{_res_path}}/stat/common.css?v=1.0"/>
+<link rel="stylesheet" type="text/css" href="{{_res_path}}/common/tpl.css?v=1.0"/>
+<link rel="stylesheet" type="text/css" href="{{_res_path}}/stat/hard-summary.css?v=1.2"/>
+{{/block}}
+
+{{block 'main'}}
+{{set cardTypes = {1:['wide wide2'], 2:['wide','wide'], 3:['wide','mini','mini'], 4:['mini','mini','mini','mini']} }}
+{{set recordLabels = ['最强一击', '最高总伤害'] }}
+<div class="head-box type">
+  <div class="title">#幽境危战<span class="hard-version">{{hard.version ? hard.version + '版本' : '版本未知'}}</span></div>
+  <div class="uid">UID:{{uid}}</div>
+</div>
+<div class="info_box">
+  <div class="hard-overview">
+    <div class="cont overview-item">
+      <span>挑战难度</span>
+      <strong>N{{hard.best.difficulty}}</strong>
+    </div>
+    <div class="cont overview-item">
+      <span>总用时</span>
+      <strong>{{hard.best.second}}<small>秒</small></strong>
+    </div>
+  </div>
+  {{each hard?.challs chall}}
+  {{set monster = chall.monster || {} }}
+  <div class="cont hard-battle">
+    <div class="cont-body">
+      <div class="hard-title">
+        <div class="hard-boss-meta">
+          <strong>{{chall.name}}</strong>
+        </div>
+        <div class="hard-battle-time"><span>用时</span><strong>{{chall.second}}<small>秒</small></strong></div>
+      </div>
+      <div class="hard-content">
+        <div class="hard-enemy">
+          {{if monster.icon}}
+          <div class="hard-enemy-icon" style="background-image:url({{monster.icon}})"></div>
+          {{else}}
+          <div class="hard-enemy-icon enemy-empty">暂无图像</div>
+          {{/if}}
+          {{if monster.level}}<span class="hard-enemy-level">Lv.{{monster.level}}</span>{{/if}}
+        </div>
+        <div class="hard-team">
+          {{set current_avatars = chall.avatars || [] }}
+          {{each current_avatars avatar idx}}
+          <% include(_tpl_path+'/avatar-card.html', [avatars[avatar.card_key || avatar.avatar_id], {_res_path, cardType:cardTypes[current_avatars.length]?.[idx] || 'mini'}]) %>
+          {{/each}}
+          {{if !current_avatars.length}}
+          <div class="hard-team-empty">暂无队伍数据</div>
+          {{/if}}
+        </div>
+        <div class="hard-highlights">
+          {{each recordLabels label record_index}}
+          {{set record = chall.best_avatars?.[record_index] }}
+          {{set portrait = record && avatars[record.card_key || record.avatar_id] }}
+          <div class="cont hard-record">
+            {{if portrait}}
+            <div class="record-portrait avatar-{{portrait.name}}" style="background-image:url({{_res_path}}{{portrait.gacha || portrait.face}})"></div>
+            {{/if}}
+            <div class="stat-title">
+              <span>{{label}}</span>
+              {{if record && record.dps != null}}
+              <strong>{{record.dps >= 10000 ? (record.dps / 10000).toFixed(1) : record.dps}}{{if record.dps >= 10000}}<small>W</small>{{/if}}</strong>
+              {{else}}
+              <strong class="record-empty">暂无统计</strong>
+              {{/if}}
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{if monster.desc?.length}}
+      <div class="hard-chall-desc">
+        <div class="hard-desc-label">敌方特性</div>
+        <ul>
+          {{each monster.desc desc}}
+          <li>{{@ desc.replace(/\\n/g, '<br>')}}</li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
+  <div class="cont hard-notice">
+    <div class="cont-body">
+      <ul class="cont-msg">
+        <li>角色卡的金色光晕表示本期赋光之人</li>
+        <li>角色装备与圣遗物为当前最新状态</li>
+        <li><strong>组队模式</strong>的查询仅根据查询信息与当前角色状态的关系<strong>猜测</strong>每个角色是否为自己上场的角色；若发现自己上场的角色面板未同步至查询信息中，请先<strong>#更新面板</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{{/block}}

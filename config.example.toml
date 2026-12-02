@@ -1,0 +1,60 @@
+gacha_stat = false
+generic_help = false
+help_pilot = false
+# 装有已验证的 SnowLuma 原始段标记后才开启。仅影响白名单面板试用。
+panel_pilot_require_raw_text = false
+help_themes = []
+help_theme_exclude = ["default"]
+help_columns = 3
+help_column_width = 265
+# 可选。指向本地帮助 JSON 或旧版静态 helpCfg/helpList 文件。
+# 显式填写的主题、列数、列宽及背景模糊优先于旧帮助配置。
+help_config_path = ""
+# help_background_blur = true
+private_enabled = true
+slash_to_hash = true
+disable_private = false
+disable_private_message = "私聊功能已禁用，仅支持发送cookie，抽卡记录链接，记录日志文件"
+disable_private_allow = ["stoken"]
+groups = []
+users = []
+owners = []
+avatar_list = false
+profile_stat = false
+profile_server = "0"
+sr_profile_server = "0"
+# 米游社官方设备登记预留字段，当前版本仅保存配置值。
+miyoushe_device_id = ""
+miyoushe_device_fp = ""
+role_char_info_source = 4
+avatar_card = true
+avatar_poke = true
+char_pic_se = false
+char_pic = true
+not_released_data = false
+original_pic = 3
+welcome = false
+farewell = false
+daily_ten_pulls = 1
+wish_recall = 110
+separate_wish_limits = false
+keyword_replies = true
+# 固定版喵喵默认关闭群排行。导入旧服设置可保留原来的开关。
+group_rank = false
+group_rank_limit = 1
+rank_number = 15
+artis_number = 28
+team_calc = false
+image_permission = 2
+alias_permission = 0
+add_limit = 0
+add_private = true
+add_reply = true
+add_at = false
+add_recall = 60
+peer_cache = ""
+mounted_cache = ""
+
+[plugin]
+config_version = "0.1.0"
+enabled = true

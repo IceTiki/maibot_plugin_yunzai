@@ -1,0 +1,32 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+engine/runtime/
+engine/miao-source.zip
+config.toml
+*.sqlite3*
+
+engine/visuals/
+verification/
+engine/genshin-visuals/
+.agentbox/
+dist/
+
+# Local credentials, environment overrides and databases
+accounts.key
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Private deployment history and previous release bundles
+/docs/progress.md
+maibot-yunzai-dev*.tar.gz

@@ -1,0 +1,210 @@
+{
+  "apps": {
+    "cfg": {
+      "avatar_card": {
+        "title": "#刻晴 #老婆",
+        "key": "角色卡片",
+        "def": true
+      },
+      "generic_help": {
+        "title": "#帮助 #菜单",
+        "key": "帮助",
+        "def": false
+      },
+      "avatar_poke": {
+        "title": "戳一戳展示角色卡片",
+        "key": "戳一戳",
+        "def": true
+      },
+      "role_card": {
+        "title": "#月谕圣牌",
+        "key": "月谕圣牌收藏",
+        "def": false,
+        "miao": true
+      },
+      "abyss_summary": {
+        "title": "#深渊",
+        "key": "深渊",
+        "def": false,
+        "miao": true
+      },
+      "theater_summary": {
+        "title": "#幻想",
+        "key": "幻想真境剧诗",
+        "def": false,
+        "miao": true
+      },
+      "hard_summary": {
+        "title": "#幽境",
+        "key": "幽境危战",
+        "def": false,
+        "miao": true
+      },
+      "avatar_list": {
+        "title": "#角色 #UID",
+        "key": "角色列表",
+        "miao": true,
+        "def": false
+      },
+      "profile_stat": {
+        "title": "#练度统计",
+        "key": "练度统计",
+        "miao": true,
+        "def": false
+      },
+      "gacha_stat": {
+        "title": "#抽卡分析 #抽卡统计",
+        "key": "抽卡",
+        "def": false,
+        "miao": true
+      }
+    },
+    "title": "Yunzai功能（开启使用喵喵版功能）"
+  },
+  "profile": {
+    "cfg": {
+      "avatar_profile": {
+        "title": "面板查询",
+        "key": "面板查询",
+        "def": true
+      },
+      "profile_change": {
+        "title": "面板替换",
+        "key": "面板替换",
+        "def": true
+      },
+      "costume_splash": {
+        "title": "使用自定义面板插图",
+        "key": "面板图",
+        "def": true,
+        "desc": "开启时可使用彩蛋和自定义面板图，关闭时使用官方立绘"
+      },
+      "pro_share_profile_img": {
+        "title": "加强角色共用面板图",
+        "key": "共用面板图",
+        "def": false,
+        "desc": "加强版没有同类别的专属面板图时使用原角色的图库"
+      },
+      "profile_server": {
+        "title": "面板服务",
+        "key": "面板服务",
+        "type": "str",
+        "def": "0",
+        "desc": "0 自动，1 喵 API（需授权），2 Enka，3 MiniGG，4 Hutao。按国服、B服、外服填写，省略的位置沿用首位。"
+      },
+      "sr_profile_server": {
+        "title": "星铁面板服务",
+        "key": "星铁面板服务",
+        "type": "str",
+        "def": "0",
+        "desc": "0 自动，1 喵 API（需授权），2 Mihomo，3 Avocado，4 EnkaHSR。按国服、B服、外服填写，省略的位置沿用首位。"
+      },
+      "team_calc": {
+        "title": "组队加成伤害",
+        "key": "组队",
+        "def": false,
+        "desc": "使用喵喵预设的固定组队加成计算伤害，数值会随伤害规则切换"
+      },
+      "group_rank": {
+        "title": "群面板排名",
+        "key": "排名",
+        "def": false,
+        "desc": "群内的面板伤害及圣遗物排名与查看功能，默认关闭。请根据群友心理素质自行决定是否开启"
+      },
+      "rank_number": {
+        "title": "排行人数",
+        "key": "排行人数",
+        "type": "num",
+        "def": 15,
+        "desc": "可选值5~30，建议15。设置高排名人数会提高图片的长度，图片较大可能会影响渲染与发送速度"
+      },
+      "group_rank_limit": {
+        "title": "排名限制",
+        "key": "限制",
+        "def": 1,
+        "type": "num",
+        "desc": "1 无限制，2 绑定CK，3 有16个角色或绑定CK，4 有安柏、凯亚和丽莎或绑定CK，5 同时满足角色数量和御三家条件或绑定CK。"
+      },
+      "artis_number": {
+        "title": "圣遗物列表数量",
+        "key": "圣遗物数量",
+        "type": "num",
+        "def": 28,
+        "desc": "可选值 4～100，实际数量取决于已保存面板中的圣遗物或遗器。"
+      }
+    },
+    "title": "角色面板相关设置"
+  },
+  "wiki": {
+    "cfg": {
+      "char_wiki": {
+        "title": "角色图鉴-图鉴",
+        "key": "图鉴",
+        "def": true,
+        "desc": "#刻晴图鉴 的图鉴信息"
+      },
+      "char_talent": {
+        "title": "角色图鉴-天赋",
+        "key": "天赋",
+        "def": true,
+        "desc": "#刻晴天赋/#刻晴命座 的天赋信息"
+      },
+      "role_char_info_source": {
+        "title": "角色图鉴-幻想真境剧诗角色数据库",
+        "key": "幻想数据库",
+        "type": "num",
+        "def": 4,
+        "desc": "#202407幻想角色列表 的数据源。1 HomDGCat、2 BWiki、3 hakush.in、4 nanoka.cc。"
+      },
+      "not_released_data": {
+        "title": "未实装角色数据",
+        "key": "未实装",
+        "def": false,
+        "desc": "开启后允许查看未实装角色资料。数据以游戏正式实装内容为准。"
+      },
+      "char_pic": {
+        "title": "角色图片",
+        "key": "图片",
+        "def": true
+      },
+      "q_face": {
+        "title": "Q版角色头像",
+        "key": "卡通头像",
+        "def": true
+      },
+      "char_pic_se": {
+        "title": "小清新角色图",
+        "key": "小清新",
+        "def": false,
+        "desc": "启用后会启用角色图及增量包中的小清新图像，勇士啊，你准备好了吗"
+      }
+    },
+    "title": "角色资料与信息查询"
+  },
+  "sys": {
+    "cfg": {
+      "render_scale": {
+        "title": "渲染精度",
+        "key": "渲染",
+        "type": "num",
+        "def": 100,
+        "desc": "可选值50~200，建议100。设置高精度会提高图片的精细度，但因图片较大可能会影响渲染与发送速度"
+      },
+      "comma_group": {
+        "title": "数字逗号分组",
+        "key": "逗号",
+        "type": "num",
+        "def": 3,
+        "desc": "千位分组为3，万位分组为4"
+      },
+      "original_pic": {
+        "title": "原图",
+        "key": "原图",
+        "type": "num",
+        "def": 3,
+        "desc": "允许获取原图，0:不允许, 1:仅允许角色图, 2:仅允许面板图, 3:开启, 4:仅不允许获取面板图列表"
+      }
+    },
+    "title": "系统设置"
+  }
+}
